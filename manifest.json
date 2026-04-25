@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "ChatExport Pro",
+  "version": "1.0.0",
+  "description": "Export AI chat history from DeepSeek, ChatGPT, Claude with formatting preserved. Search, stats, bookmarks.",
+  "permissions": ["storage", "activeTab"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.deepseek.com/*",
+        "https://chatgpt.com/*",
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "platforms/base.js",
+        "platforms/deepseek.js",
+        "platforms/chatgpt.js",
+        "platforms/claude.js",
+        "lib/html-to-md.js",
+        "lib/i18n.js",
+        "lib/exporter.js",
+        "lib/search.js",
+        "lib/stats.js",
+        "lib/bookmarks.js",
+        "content.js"
+      ],
+      "css": ["styles/panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "host_permissions": [
+    "https://chat.deepseek.com/*",
+    "https://chatgpt.com/*",
+    "https://claude.ai/*"
+  ],
+  "minimum_chrome_version": "110",
+  "name_locales": {
+    "zh-CN": "ChatExport Pro - AI聊天记录导出",
+    "zh-TW": "ChatExport Pro - AI聊天記錄導出",
+    "ja": "ChatExport Pro - AIチャットエクスポート",
+    "ko": "ChatExport Pro - AI 채팅 내보내기"
+  },
+  "description_locales": {
+    "zh-CN": "从 DeepSeek、ChatGPT、Claude 导出AI聊天记录，保留格式。支持搜索、统计、书签。",
+    "zh-TW": "從 DeepSeek、ChatGPT、Claude 導出AI聊天記錄，保留格式。支持搜索、統計、書籤。",
+    "ja": "DeepSeek、ChatGPT、ClaudeからAIチャット履歴をエクスポート。検索、統計、ブックマーク対応。",
+    "ko": "DeepSeek, ChatGPT, Claude에서 AI 채팅 기록 내보내기. 검색, 통계, 북마크 지원."
+  }
+}
